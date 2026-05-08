@@ -53,10 +53,17 @@ cd /src/artifact
 ./scripts/run_ae.sh
 ```
 
-This run takes approximately **8–10 hours**. The generated figures and tables will be written to:
+This run takes approximately **35–45 hours**.  Due to this, we recommend running the script and then checking back later to view the results. The generated figures and tables will be written to:
 
 ```bash
 /src/artifact/out/
+```
+
+After running the experiments, please run our cleanup script.  This will delete the generated outputs and leave the machine ready for the next reviewer.  You are encouraged to make a copy of the `/src/artifact/out` directory first:
+
+```
+cp -ap /src/artifact/out /root/output.reviewerX
+/src/artifact/scripts/cleanup.sh
 ```
 
 Because the experiments are performance-sensitive, reviewers should avoid running other workloads on the testbed during the evaluation.
@@ -65,7 +72,7 @@ Because the experiments are performance-sensitive, reviewers should avoid runnin
 
 Each benchmark can also be run independently. 
 
-### Hotel Reservation
+### Hotel Reservation (10-12 hrs)
 
 Run:
 
@@ -80,7 +87,7 @@ Expected outputs:
 /src/artifact/out/fig2.pdf
 /src/artifact/out/fig3.pdf
 /src/artifact/out/fig4.pdf
-/src/artifact/out/table1.md
+/src/artifact/out/table1.tex
 ```
 
 This experiment reproduces the Hotel Reservation results from Figures 2–4 and Table 1.
@@ -92,7 +99,7 @@ Expected trends:
 * vBOIDs significantly reduces CPU migrations compared with Container Default.
 * Table 1 shows that vBOIDs reduces inter-core migrations relative to default container scheduling.
 
-### Social Network
+### Social Network (10-12 hrs)
 
 Run:
 
@@ -107,7 +114,7 @@ Expected outputs:
 /src/artifact/out/fig7.pdf
 /src/artifact/out/fig8.pdf
 /src/artifact/out/fig9.pdf
-/src/artifact/out/table3a.md
+/src/artifact/out/table3a.hex
 ```
 
 This experiment reproduces the Social Network results from Figures 7–9 and the Social Network portion of Table 3.
@@ -118,7 +125,7 @@ Expected trends:
 * vBOIDs reduces CPU migrations substantially compared with default container scheduling.
 * vBOIDs achieves performance close to the pinned-container baseline without requiring manual thread pinning.
 
-### Media Microservices
+### Media Microservices (6-10 hrs)
 
 Run:
 
@@ -133,7 +140,7 @@ Expected outputs:
 /src/artifact/out/fig10.pdf
 /src/artifact/out/fig11.pdf
 /src/artifact/out/fig12.pdf
-/src/artifact/out/table3b.md
+/src/artifact/out/table3b.tex
 ```
 
 This experiment reproduces the Media Microservices results from Figures 10–12 and the Media Microservices portion of Table 3.
@@ -143,7 +150,7 @@ Expected trends:
 * vBOIDs reaches a higher load than Container Default before violating the SLO.
 * vBOIDs lowers CPU migrations compared with default container scheduling.
 
-### Google Online Boutique
+### Google Online Boutique (~30min)
 
 Run:
 
@@ -165,7 +172,7 @@ Expected trends:
 * vBOIDs sustains higher load than Container Default.
 * vBOIDs maintains lower average and tail latency than Container Default at higher loads.
 
-### Scalability
+### Scalability (10-12 hrs)
 
 Run:
 
